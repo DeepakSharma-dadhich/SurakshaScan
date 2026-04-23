@@ -1,0 +1,137 @@
+# 🛡️ SurakshaScan – Web Vulnerability Scanner
+
+> A defensive cybersecurity tool for basic web security awareness.  
+> Inspired by OWASP Top 10. Built for learning, not exploitation.
+
+---
+
+## 📁 Project Structure
+
+```
+SurakshaScan/
+│
+├── frontend/
+│   ├── index.html           ← Single-page dashboard UI
+│   ├── css/style.css        ← Dark terminal aesthetic styles
+│   └── js/script.js         ← Navigation, scan flow, results display
+│
+├── backend/
+│   ├── server.js            ← Express.js entry point
+│   ├── routes/scanRoutes.js ← POST /scan route handler
+│   ├── services/
+│   │   └── scannerService.js ← All security check logic
+│   └── middleware/
+│       └── rateLimiter.js   ← 2 scans/min per IP
+│
+├── package.json
+└── README.md
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js v18+ — https://nodejs.org
+
+### 1. Install Dependencies
+```bash
+npm install
+```
+
+### 2. Start Backend Server
+```bash
+npm start
+# Server runs at http://localhost:3000
+```
+
+### 3. Open the App
+Open your browser and go to:
+```
+http://localhost:3000
+```
+
+> **Development mode** (auto-restart on file change):
+> ```bash
+> npm run dev
+> ```
+
+---
+
+## 🔍 Security Checks Performed
+
+| Check | What It Does |
+|-------|-------------|
+| **HTTPS** | Verifies TLS encryption is active and enforced |
+| **Security Headers** | Checks for CSP, X-Frame-Options, HSTS, X-Content-Type-Options, Referrer-Policy |
+| **XSS Detection** | Scans URL and page body for script injection patterns |
+| **SQL Injection** | Analyzes URL and query parameters for SQLi indicators |
+
+---
+
+## 📊 Scoring System
+
+| Score | Grade | Meaning |
+|-------|-------|---------|
+| 80–100 | A | Strong basic security posture |
+| 65–79  | B | Good, minor improvements needed |
+| 50–64  | C | Moderate risk, action recommended |
+| 35–49  | D | High risk, multiple issues found |
+| 0–34   | F | Critical — immediate remediation needed |
+
+**Weights:**
+- HTTPS: 30 pts
+- Security Headers: 35 pts  
+- XSS: 20 pts
+- SQL Injection: 15 pts
+
+---
+
+## 🔐 Rate Limiting
+
+- **Limit:** 2 scans per minute per IP address
+- **Purpose:** Prevents abuse and ensures reliability
+- **Note:** Rate limiting is relaxed for localhost during development
+
+---
+
+## ⚠️ Disclaimer
+
+- ❌ This is **NOT** a penetration testing tool  
+- ✅ Only **basic, non-invasive** checks are performed  
+- 🌐 Only **publicly accessible** data is analyzed  
+- ⚖️ **Never** scan systems you do not own or have explicit permission to test  
+- 📋 Results are **informational only** — not a substitute for professional security audits  
+
+---
+
+## 🧩 Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Frontend | HTML5, CSS3, Vanilla JavaScript |
+| Backend | Node.js, Express.js |
+| HTTP | Axios |
+| Rate Limiting | express-rate-limit |
+| Security | helmet (optional) |
+| CORS | cors |
+
+---
+
+## 🚀 Future Enhancements
+
+- [ ] User authentication & scan history
+- [ ] PDF report export
+- [ ] Advanced header analysis
+- [ ] Port scanning (with permission system)
+- [ ] Real-time scanning with WebSockets
+- [ ] Database-backed scan history
+
+---
+
+## 📚 Learning Resources
+
+- [OWASP Top 10](https://owasp.org/www-project-top-ten/)
+- [PortSwigger Web Security Academy](https://portswigger.net/web-security)
+- [MDN HTTP Headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers)
+- [SecurityHeaders.com](https://securityheaders.com)

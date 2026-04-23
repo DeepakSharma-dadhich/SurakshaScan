@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SurakshaScan – Web Vulnerability Scanner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- Mobile overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 3L35 10V22C35 30 28 37 20 39C12 37 5 30 5 22V10L20 3Z" fill="url(#sg)" stroke="var(--accent)" stroke-width="1.5"/>
+          <path d="M13 20L18 25L27 16" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs><linearGradient id="sg" x1="20" y1="3" x2="20" y2="39" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="var(--accent-dim)"/><stop offset="100%" stop-color="var(--accent-dark)"/></linearGradient></defs>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">Suraksha<span class="brand-accent">Scan</span></span>
+        <span class="brand-tag">v1.0</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="#" class="nav-item active" data-section="scanner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        <span>Scanner</span>
+      </a>
+      <a href="#" class="nav-item" data-section="results">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+        <span>Results</span>
+        <span class="badge" id="resultBadge" style="display:none">!</span>
+      </a>
+      <a href="#" class="nav-item" data-section="study">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9M4 4l16 4-16 4V4z"/><path d="M4 20v-6a2 2 0 012-2h4"/></svg>
+        <span>Study</span>
+      </a>
+      <a href="#" class="nav-item" data-section="about">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+        <span>About</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="status-dot"></span>
+      <span class="footer-text">System Online</span>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <header class="topbar">
+      <button class="hamburger" id="hamburgerBtn" onclick="toggleSidebar()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="topbar-left">
+        <div class="page-title" id="pageTitle">Scanner</div>
+        <div class="breadcrumb">SurakshaScan / <span id="breadcrumbCurrent">Scan</span></div>
+      </div>
+      <div class="topbar-right">
+        <div class="time" id="clock"></div>
+      </div>
+    </header>
+
+    <!-- SCANNER -->
+    <section class="section active" id="section-scanner">
+      <div class="scan-hero">
+        <h1 class="scan-title">Analyze <span class="highlight">Website Security</span></h1>
+        <p class="scan-subtitle">Enter a URL to perform a basic security check covering HTTPS, headers, XSS, and SQL injection patterns.</p>
+      </div>
+      <div class="scan-card">
+        <div class="scan-input-wrap">
+          <div class="input-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 007.5.6l2-2A5 5 0 0012.5 5l-1.5 1.5"/><path d="M14 11a5 5 0 00-7.5-.6l-2 2A5 5 0 009.5 19L11 17.5"/></svg>
+          </div>
+          <input type="text" id="urlInput" class="url-input" placeholder="https://example.com" autocomplete="off" spellcheck="false"/>
+          <button class="scan-btn" id="scanBtn" onclick="startScan()">
+            <span class="btn-text">Scan Now</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="scan-tips">
+          <span>💡 Try:</span>
+          <button class="tip-pill" onclick="fillExample('https://example.com')">example.com</button>
+          <button class="tip-pill" onclick="fillExample('https://github.com')">github.com</button>
+          <button class="tip-pill" onclick="fillExample('http://testphp.vulnweb.com')">vulnweb.com</button>
+        </div>
+      </div>
+
+      <div class="scan-progress" id="scanProgress" style="display:none">
+        <div class="progress-card">
+          <div class="scan-radar">
+            <div class="radar-ring r1"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div>
+            <div class="radar-dot"></div><div class="radar-sweep"></div>
+          </div>
+          <div class="progress-info">
+            <div class="progress-label" id="progressLabel">Initializing scan...</div>
+            <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar"></div></div>
+            <div class="progress-checks">
+              <span class="pcheck" id="pc1">⬜ HTTPS Check</span>
+              <span class="pcheck" id="pc2">⬜ Headers Analysis</span>
+              <span class="pcheck" id="pc3">⬜ XSS Detection</span>
+              <span class="pcheck" id="pc4">⬜ SQL Injection Scan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-stats" id="quickStats" style="display:none">
+        <div class="stat-card" id="stat-https"><div class="stat-icon">🔒</div><div class="stat-label">HTTPS</div><div class="stat-val" id="sv-https">—</div></div>
+        <div class="stat-card" id="stat-headers"><div class="stat-icon">🛡️</div><div class="stat-label">Headers</div><div class="stat-val" id="sv-headers">—</div></div>
+        <div class="stat-card" id="stat-xss"><div class="stat-icon">⚡</div><div class="stat-label">XSS</div><div class="stat-val" id="sv-xss">—</div></div>
+        <div class="stat-card" id="stat-sqli"><div class="stat-icon">💉</div><div class="stat-label">SQLi</div><div class="stat-val" id="sv-sqli">—</div></div>
+      </div>
+
+      <div class="view-results-wrap" id="viewResultsBtn" style="display:none">
+        <button class="view-btn" onclick="showSection('results')">View Full Report →</button>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="section" id="section-results">
+      <div class="section-header">
+        <h2>Scan Report</h2>
+        <div id="scanMeta" class="scan-meta"></div>
+      </div>
+      <div class="empty-state" id="emptyResults">
+        <div class="empty-icon">📋</div>
+        <p>No scan results yet. Run a scan from the Scanner tab.</p>
+        <button class="view-btn" onclick="showSection('scanner')">Go to Scanner</button>
+      </div>
+      <div id="resultsContent" style="display:none">
+        <div class="score-banner">
+          <div class="score-circle" id="scoreCircle">
+            <span class="score-num" id="scoreNum">0</span>
+            <span class="score-lbl">/ 100</span>
+          </div>
+          <div class="score-info">
+            <div class="score-grade" id="scoreGrade">—</div>
+            <div class="score-desc" id="scoreDesc">Security Rating</div>
+          </div>
+        </div>
+        <div class="results-table-wrap">
+          <table class="results-table">
+            <thead><tr>
+              <th>Check</th><th>Status</th>
+              <th class="hide-mobile">Detail</th>
+              <th class="hide-mobile">Risk</th>
+            </tr></thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+        </div>
+        <div class="recs-section">
+          <h3>Recommendations</h3>
+          <div class="recs-list" id="recsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDY -->
+    <section class="section" id="section-study">
+      <div class="section-header">
+        <h2>Security Knowledge Base</h2>
+        <p>Learn about common web vulnerabilities and how to defend against them.</p>
+      </div>
+      <div class="study-grid">
+        <div class="study-card" onclick="toggleStudy(this)">
+          <div class="study-card-header">
+            <div class="study-icon xss-icon">⚡</div>
+            <div><div class="study-title">Cross-Site Scripting (XSS)</div><div class="study-owasp">OWASP A03:2021</div></div>
+            <div class="study-toggle">+</div>
+          </div>
+          <div class="study-body">
+            <p><strong>What is it?</strong> XSS attacks occur when an attacker injects malicious scripts into web pages viewed by other users.</p>
+            <p><strong>Why it matters:</strong> Can steal session cookies, redirect users, deface websites, or install malware.</p>
+            <div class="study-types"><span class="tag">Stored XSS</span><span class="tag">Reflected XSS</span><span class="tag">DOM-based XSS</span></div>
+            <div class="defense-box"><strong>🛡️ Defense:</strong> Sanitize all user inputs, use Content Security Policy (CSP) headers, encode output.</div>
+            <a href="https://owasp.org/www-community/attacks/xss/" target="_blank" class="learn-more">Learn More at OWASP →</a>
+          </div>
+        </div>
+        <div class="study-card" onclick="toggleStudy(this)">
+          <div class="study-card-header">
+            <div class="study-icon sqli-icon">💉</div>
+            <div><div class="study-title">SQL Injection</div><div class="study-owasp">OWASP A03:2021</div></div>
+            <div class="study-toggle">+</div>
+          </div>
+          <div class="study-body">
+            <p><strong>What is it?</strong> SQL Injection allows attackers to interfere with database queries by inserting malicious SQL code.</p>
+            <p><strong>Why it matters:</strong> Can lead to data breaches, authentication bypass, and database takeover.</p>
+            <div class="study-types"><span class="tag">In-band SQLi</span><span class="tag">Blind SQLi</span><span class="tag">Out-of-band SQLi</span></div>
+            <div class="defense-box"><strong>🛡️ Defense:</strong> Use prepared statements, parameterized queries, and input validation.</div>
+            <a href="https://owasp.org/www-community/attacks/SQL_Injection" target="_blank" class="learn-more">Learn More at OWASP →</a>
+          </div>
+        </div>
+        <div class="study-card" onclick="toggleStudy(this)">
+          <div class="study-card-header">
+            <div class="study-icon https-icon">🔒</div>
+            <div><div class="study-title">HTTPS & TLS</div><div class="study-owasp">OWASP A02:2021</div></div>
+            <div class="study-toggle">+</div>
+          </div>
+          <div class="study-body">
+            <p><strong>What is it?</strong> HTTPS encrypts data between your browser and the server using TLS, preventing eavesdropping.</p>
+            <p><strong>Why it matters:</strong> Without HTTPS, passwords and personal data travel in plain text.</p>
+            <div class="study-types"><span class="tag">TLS 1.2</span><span class="tag">TLS 1.3</span><span class="tag">HSTS</span></div>
+            <div class="defense-box"><strong>🛡️ Defense:</strong> Always use HTTPS, implement HSTS headers, use strong cipher suites.</div>
+            <a href="https://owasp.org/www-project-web-security-testing-guide/" target="_blank" class="learn-more">Learn More at OWASP →</a>
+          </div>
+        </div>
+        <div class="study-card" onclick="toggleStudy(this)">
+          <div class="study-card-header">
+            <div class="study-icon header-icon">🧱</div>
+            <div><div class="study-title">Security Headers</div><div class="study-owasp">OWASP A05:2021</div></div>
+            <div class="study-toggle">+</div>
+          </div>
+          <div class="study-body">
+            <p><strong>What is it?</strong> HTTP security headers instruct browsers on security-related behavior, adding layers of protection.</p>
+            <p><strong>Why it matters:</strong> Many attacks can be prevented entirely with a few properly configured headers.</p>
+            <div class="study-types"><span class="tag">CSP</span><span class="tag">X-Frame-Options</span><span class="tag">HSTS</span><span class="tag">Referrer-Policy</span></div>
+            <div class="defense-box"><strong>🛡️ Defense:</strong> Implement CSP, X-Frame-Options: DENY, X-Content-Type-Options: nosniff.</div>
+            <a href="https://owasp.org/www-project-secure-headers/" target="_blank" class="learn-more">Learn More at OWASP →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="section-about">
+      <div class="about-wrap">
+        <div class="about-hero">
+          <div class="about-shield">
+            <svg viewBox="0 0 80 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M40 5L72 18V44C72 62 58 76 40 82C22 76 8 62 8 44V18L40 5Z" fill="url(#ag)" stroke="var(--accent)" stroke-width="2"/>
+              <path d="M26 43L36 53L54 35" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs><linearGradient id="ag" x1="40" y1="5" x2="40" y2="82" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="var(--accent-dim)"/><stop offset="100%" stop-color="var(--accent-dark)"/></linearGradient></defs>
+            </svg>
+          </div>
+          <div>
+            <h1 class="about-title">SurakshaScan</h1>
+            <p class="about-version">Web Vulnerability Scanner · v1.0</p>
+            <p class="about-tagline">Security awareness through education, not exploitation.</p>
+          </div>
+        </div>
+        <div class="about-grid">
+          <div class="about-card"><div class="about-card-icon">🎯</div><h3>Purpose</h3><p>SurakshaScan helps developers, students, and security enthusiasts understand web security basics by checking publicly accessible sites for common misconfigurations.</p></div>
+          <div class="about-card"><div class="about-card-icon">🔍</div><h3>What We Check</h3><p>Non-invasive checks: HTTPS availability, critical security headers, basic XSS pattern detection, and common SQL injection indicators.</p></div>
+          <div class="about-card"><div class="about-card-icon">🌐</div><h3>Inspired By</h3><p>Built on OWASP Top 10 principles — the globally recognized standard for web application security risks.</p></div>
+          <div class="about-card"><div class="about-card-icon">📚</div><h3>Learning Resources</h3><p>OWASP Foundation, PortSwigger Web Academy, HackTheBox, TryHackMe, and MDN Web Docs.</p></div>
+        </div>
+        <div class="disclaimer-box">
+          <div class="disclaimer-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Important Disclaimer
+          </div>
+          <ul class="disclaimer-list">
+            <li>🚫 This is <strong>not</strong> a penetration testing tool</li>
+            <li>✅ Only basic, non-invasive checks are performed</li>
+            <li>🌐 Only publicly accessible data is analyzed</li>
+            <li>⚖️ Users are responsible for ethical usage</li>
+            <li>🔐 Never scan systems you do not own or have permission to test</li>
+          </ul>
+        </div>
+        <div class="tech-stack">
+          <h3>Tech Stack</h3>
+          <div class="tech-pills">
+            <span class="tech-pill">Node.js</span><span class="tech-pill">Express.js</span><span class="tech-pill">Axios</span>
+            <span class="tech-pill">HTML5</span><span class="tech-pill">CSS3</span><span class="tech-pill">Vanilla JS</span>
+            <span class="tech-pill">Rate Limiting</span><span class="tech-pill">CORS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
